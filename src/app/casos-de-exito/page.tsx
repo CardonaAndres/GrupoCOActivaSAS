@@ -57,8 +57,14 @@ export default function CasosDeExitoPage() {
                 Cuantía acumulada gestionada
               </p>
               <p className="mt-1 text-3xl font-extrabold text-cyan-800">
-                {stats.totalAmountFormatted}
+                {stats.totalAmountFormatted}{' '}
+                <span className="text-base font-bold text-cyan-700">COP</span>
               </p>
+              {stats.totalAmountUSD > 0 && (
+                <p className="mt-1 text-sm font-bold text-cyan-700">
+                  + {stats.totalAmountUSDFormatted}
+                </p>
+              )}
             </div>
           </div>
         </div>

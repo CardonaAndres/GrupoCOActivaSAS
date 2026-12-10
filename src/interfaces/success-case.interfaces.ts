@@ -1,7 +1,10 @@
+export type SuccessCaseCurrency = 'COP' | 'USD';
+
 export interface SuccessCase {
   slug: string;
   clientName: string;
   amount: number;
+  currency?: SuccessCaseCurrency;
   amountFormatted: string;
   dateLabel?: string;
   managementType?: string;
@@ -17,4 +20,6 @@ export interface SuccessCasesStats {
   totalCases: number;
   totalAmount: number;
   totalAmountFormatted: string;
+  totalAmountUSD: number;
+  totalAmountUSDFormatted: string;
 }

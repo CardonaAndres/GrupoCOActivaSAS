@@ -19,17 +19,76 @@ export function formatCOP(amount: number): string {
   return `${sign}$ ${digits}`;
 }
 
+/** Formatea un valor numérico en dólares estadounidenses (USD). */
+export function formatUSD(amount: number): string {
+  if (!Number.isFinite(amount) || amount === 0) {
+    return '$ 0 USD';
+  }
+  const sign = amount < 0 ? '-' : '';
+  const abs = Math.abs(amount);
+  const hasDecimals = Math.abs(abs - Math.round(abs)) > 1e-9;
+  const fixed = hasDecimals ? Number(abs.toFixed(2)).toString() : Math.round(abs).toString();
+  const [intPart, decPart] = fixed.split('.');
+  const formattedInt = intPart.replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  return `${sign}$ ${decPart ? `${formattedInt}.${decPart}` : formattedInt} USD`;
+}
+
 export const successCases: SuccessCase[] = [
   {
     slug: 'omgo-315m',
     clientName: 'OMGO',
     amount: 315894663,
+    currency: 'COP',
     amountFormatted: formatCOP(315894663),
     dateLabel: 'Diciembre 2026',
     managementType: 'Gestión de cartera empresarial',
     summary:
       'Operación de cobro y recuperación de cartera gestionada por Grupo Coactiva S.A.S.',
     featured: true,
+    previewImage: '/imgs/casos-de-exito/omgo-315m.webp',
+    pdfUrl: '/docs/casos-de-exito/omgo-315m.pdf',
+  },
+  {
+    slug: 'match-cargo-151m',
+    clientName: 'MATCH CARGO S.A.S.',
+    amount: 151638593,
+    currency: 'COP',
+    amountFormatted: formatCOP(151638593),
+    dateLabel: 'Septiembre 2026',
+    managementType: 'Gestión de cartera empresarial',
+    summary:
+      'Operación de cobro y recuperación de cartera gestionada por Grupo Coactiva S.A.S.',
+    featured: true,
+    previewImage: '/imgs/casos-de-exito/match-cargo-151m.webp',
+    pdfUrl: '/docs/casos-de-exito/match-cargo-151m.pdf',
+  },
+  {
+    slug: 'loads-finance-95k-usd',
+    clientName: 'LOADS FINANCE SPA',
+    amount: 95450.3,
+    currency: 'USD',
+    amountFormatted: formatUSD(95450.3),
+    dateLabel: 'Noviembre 2026',
+    managementType: 'Cartera internacional (USD)',
+    summary:
+      'Operación financiera de cobro y recuperación de cartera en dólares gestionada por Grupo Coactiva S.A.S.',
+    featured: true,
+    previewImage: '/imgs/casos-de-exito/loads-finance-95k-usd.webp',
+    pdfUrl: '/docs/casos-de-exito/loads-finance-95k-usd.pdf',
+  },
+  {
+    slug: 'bs-logistics-123m',
+    clientName: 'BUSINESS & SUPPLIES LOGISTICS S.A.S.',
+    amount: 123310250,
+    currency: 'COP',
+    amountFormatted: formatCOP(123310250),
+    dateLabel: 'Agosto 2026',
+    managementType: 'Gestión de cartera empresarial',
+    summary:
+      'Operación de cobro y recuperación de cartera gestionada por Grupo Coactiva S.A.S.',
+    featured: false,
+    previewImage: '/imgs/casos-de-exito/bs-logistics-123m.webp',
+    pdfUrl: '/docs/casos-de-exito/bs-logistics-123m.pdf',
   },
 ];
 
@@ -42,14 +101,21 @@ export function getFeaturedSuccessCases(limit?: number): SuccessCase[] {
   return featured.slice(0, Math.max(0, limit));
 }
 
-/** Calcula el conteo y el monto total recuperado para una lista de casos. */
+/** Calcula el conteo y el monto total recuperado por divisa para una lista de casos. */
 export function getSuccessCasesStats(
   cases: SuccessCase[] = successCases,
 ): SuccessCasesStats {
-  const totalAmount = cases.reduce((sum, item) => sum + item.amount, 0);
+  const totalAmount = cases
+    .filter((item) => (item.currency ?? 'COP') === 'COP')
+    .reduce((sum, item) => sum + item.amount, 0);
+  const totalAmountUSD = cases
+    .filter((item) => item.currency === 'USD')
+    .reduce((sum, item) => sum + item.amount, 0);
   return {
     totalCases: cases.length,
     totalAmount,
     totalAmountFormatted: formatCOP(totalAmount),
+    totalAmountUSD,
+    totalAmountUSDFormatted: formatUSD(totalAmountUSD),
   };
 }
