@@ -1,5 +1,11 @@
 import { CompaniesCarouselSection } from "@/global/components";
-import { AboutSectionHome, Hero, LocationsSection, ServicesSection } from "@/components/main";
+import {
+  AboutSectionHome,
+  Hero,
+  LocationsSection,
+  ServicesSection,
+  SuccessCasesHomeSection,
+} from "@/components/main";
 
 export default function Home() {
   return (
@@ -7,6 +13,7 @@ export default function Home() {
       <Hero />
       <CompaniesCarouselSection/> 
       <ServicesSection />
+      <SuccessCasesHomeSection />
       <AboutSectionHome />
       <LocationsSection />
     </main>
