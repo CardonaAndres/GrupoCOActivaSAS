@@ -2,7 +2,7 @@
 
 import { useEffect, useId, useRef, useState } from 'react';
 import Image from 'next/image';
-import { Download, ExternalLink, FileText, ShieldCheck, X, ZoomIn, ZoomOut } from 'lucide-react';
+import { Download, ExternalLink, FileText, X, ZoomIn, ZoomOut } from 'lucide-react';
 import type { SuccessCase } from '@/interfaces/success-case.interfaces';
 
 const FOCUSABLE_SELECTOR =
@@ -95,13 +95,9 @@ const SuccessCaseModalDialog = ({ item, onClose }: SuccessCaseModalDialogProps) 
       >
         <div className="border-b border-gray-200 px-5 py-4 sm:px-6 flex flex-wrap items-center justify-between gap-4 bg-white">
           <div className="min-w-0">
-            <div className="flex flex-wrap items-center gap-2 mb-1">
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-cyan-50 border border-cyan-100 px-2.5 py-0.5 text-xs font-medium text-cyan-800">
-                <ShieldCheck className="w-3.5 h-3.5 text-cyan-700 shrink-0" aria-hidden="true" />
-                Datos sensibles protegidos
-              </span>
-              <span className="text-sm font-extrabold text-cyan-800">{item.amountFormatted}</span>
-            </div>
+            <span className="inline-block text-sm font-extrabold text-cyan-800 mb-0.5">
+              {item.amountFormatted}
+            </span>
             <h2 id={titleId} className="text-lg sm:text-xl font-bold text-gray-900 truncate">
               {item.clientName}
             </h2>

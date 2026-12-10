@@ -30,11 +30,6 @@ export const SuccessCaseCard = ({ item, onOpenModal }: SuccessCaseCardProps) => 
               className="object-cover object-top transition-transform duration-300 group-hover:scale-[1.02]"
               sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
             />
-            <div className="absolute inset-x-0 bottom-0 h-16 bg-linear-to-t from-black/45 to-transparent pointer-events-none" />
-            <span className="absolute bottom-3 left-3 inline-flex items-center gap-1.5 rounded-full bg-white/95 px-3 py-1 text-xs font-medium text-cyan-800 shadow-xs border border-cyan-100">
-              <ShieldCheck className="w-3.5 h-3.5 text-cyan-700 shrink-0" aria-hidden="true" />
-              Datos sensibles protegidos
-            </span>
           </button>
         ) : (
           <div className="w-full h-full flex flex-col items-center justify-center p-6 text-center bg-linear-to-br from-gray-50 to-cyan-50/50">
