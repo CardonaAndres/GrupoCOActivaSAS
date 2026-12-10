@@ -152,8 +152,7 @@ test('redactImageAndBuildPdf flattens transparent RGBA PNGs before blurring so d
       blurSigma: 12,
     });
 
-    const webpBuffer = await fs.readFile(outputWebpPath);
-    const { data: pixels, info } = await sharp(webpBuffer)
+    const { data: pixels, info } = await sharp(outputWebpPath)
       .ensureAlpha()
       .raw()
       .toBuffer({ resolveWithObject: true });
