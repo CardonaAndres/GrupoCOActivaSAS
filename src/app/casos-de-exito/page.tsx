@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { ArrowRight, Lock, ShieldCheck } from 'lucide-react';
+import { ArrowRight, CheckCircle2, FileCheck2, Lock, ShieldCheck } from 'lucide-react';
 import { SuccessCasesMetadata } from '@/global/metadata';
 import { successCases } from '@/data/success-cases/success-cases.data';
 import { SuccessCasesGrid } from '@/components/success-cases';
@@ -16,25 +16,57 @@ export default function CasosDeExitoPage() {
   );
 
   return (
-    <div className="bg-white">
+    <div className="min-h-screen bg-white pt-20 sm:pt-24">
       {/* Hero Header */}
-      <section className="pt-28 pb-16 bg-[#0C3956] text-white">
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="max-w-3xl">
-            <span className="inline-flex items-center gap-2 rounded-full bg-white/10 border border-white/20 px-4 py-1.5 text-sm font-semibold text-cyan-100 mb-5">
+      <section className="relative overflow-hidden bg-linear-to-br from-[#08263A] via-[#0C3956] to-[#0E4A6F] text-white py-20 sm:py-24 border-b border-cyan-400/20">
+        {/* Decorative subtle lighting */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -top-24 -right-24 h-80 w-80 rounded-full bg-cyan-400/10 blur-3xl"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -bottom-28 -left-24 h-80 w-80 rounded-full bg-sky-300/10 blur-3xl"
+        />
+
+        <div className="relative container mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="max-w-3xl mx-auto text-center">
+            <span className="inline-flex items-center gap-2 rounded-full bg-white/10 border border-white/20 backdrop-blur-xs px-4 py-1.5 text-xs sm:text-sm font-semibold tracking-wide text-cyan-100 mb-6">
               <ShieldCheck className="w-4 h-4 text-cyan-300" aria-hidden="true" />
               Resultados reales y verificables
             </span>
 
-            <h1 className="text-4xl sm:text-5xl font-extrabold text-white tracking-tight mb-4">
+            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white tracking-tight">
               Casos de éxito
             </h1>
 
-            <p className="text-lg text-white/85 leading-relaxed">
+            <div
+              aria-hidden="true"
+              className="mx-auto mt-5 mb-6 h-1 w-16 rounded-full bg-cyan-400"
+            />
+
+            <p className="text-base sm:text-lg lg:text-xl text-cyan-100/90 leading-relaxed max-w-2xl mx-auto">
               Resultados verificables en recuperación de cartera empresarial
-              gestionados por Grupo Coactiva S.A.S., respaldados con evidencia
-              documental anonimizada para proteger la privacidad de las partes.
+              gestionados por <strong className="font-semibold text-white">Grupo Coactiva S.A.S.</strong>,
+              respaldados con evidencia documental anonimizada para proteger la
+              privacidad de las partes.
             </p>
+
+            {/* Trust pillars */}
+            <div className="mt-9 flex flex-wrap items-center justify-center gap-x-6 gap-y-3 text-sm text-cyan-100/85">
+              <span className="inline-flex items-center gap-2">
+                <FileCheck2 className="w-4 h-4 text-cyan-300" aria-hidden="true" />
+                Soportes documentales reales
+              </span>
+              <span className="inline-flex items-center gap-2">
+                <Lock className="w-4 h-4 text-cyan-300" aria-hidden="true" />
+                Datos sensibles protegidos
+              </span>
+              <span className="inline-flex items-center gap-2">
+                <CheckCircle2 className="w-4 h-4 text-cyan-300" aria-hidden="true" />
+                Gestión prejurídica y jurídica
+              </span>
+            </div>
           </div>
         </div>
       </section>
