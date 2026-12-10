@@ -2,10 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ArrowRight, Lock, ShieldCheck } from 'lucide-react';
 import { SuccessCasesMetadata } from '@/global/metadata';
-import {
-  successCases,
-  getSuccessCasesStats,
-} from '@/data/success-cases/success-cases.data';
+import { successCases } from '@/data/success-cases/success-cases.data';
 import { SuccessCasesGrid } from '@/components/success-cases';
 import { WhatsAppService } from '@/global/services';
 import { WhatsAppIcon } from '@/global/components';
@@ -13,7 +10,6 @@ import { WhatsAppIcon } from '@/global/components';
 export const metadata: Metadata = SuccessCasesMetadata;
 
 export default function CasosDeExitoPage() {
-  const stats = getSuccessCasesStats(successCases);
   const whatsappUrl = WhatsAppService.getWhatsAppUrl(
     WhatsAppService.DEFAULT_NUMBER,
     'Hola, vi sus casos de éxito y quiero consultar por la recuperación de cartera de mi empresa.'
@@ -22,50 +18,23 @@ export default function CasosDeExitoPage() {
   return (
     <div className="bg-white">
       {/* Hero Header */}
-      <section className="pt-28 pb-14 bg-linear-to-b from-cyan-50/70 to-white border-b border-gray-200">
+      <section className="pt-28 pb-16 bg-[#0C3956] text-white">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl">
-            <span className="inline-flex items-center gap-2 rounded-full bg-cyan-50 border border-cyan-100 px-4 py-1.5 text-sm font-semibold text-cyan-800 mb-5">
-              <ShieldCheck className="w-4 h-4 text-cyan-700" aria-hidden="true" />
+            <span className="inline-flex items-center gap-2 rounded-full bg-white/10 border border-white/20 px-4 py-1.5 text-sm font-semibold text-cyan-100 mb-5">
+              <ShieldCheck className="w-4 h-4 text-cyan-300" aria-hidden="true" />
               Resultados reales y verificables
             </span>
 
-            <h1 className="text-4xl sm:text-5xl font-extrabold text-cyan-800 tracking-tight mb-4">
+            <h1 className="text-4xl sm:text-5xl font-extrabold text-white tracking-tight mb-4">
               Casos de éxito
             </h1>
 
-            <p className="text-lg text-gray-600 leading-relaxed">
+            <p className="text-lg text-white/85 leading-relaxed">
               Resultados verificables en recuperación de cartera empresarial
               gestionados por Grupo Coactiva S.A.S., respaldados con evidencia
               documental anonimizada para proteger la privacidad de las partes.
             </p>
-          </div>
-
-          {/* Summary Metrics Strip */}
-          <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-2xl">
-            <div className="bg-white border border-gray-200 rounded-2xl p-5 shadow-sm">
-              <p className="text-sm font-medium text-gray-500">
-                Casos documentados
-              </p>
-              <p className="mt-1 text-3xl font-extrabold text-cyan-800">
-                {stats.totalCases}
-              </p>
-            </div>
-
-            <div className="bg-white border border-gray-200 rounded-2xl p-5 shadow-sm">
-              <p className="text-sm font-medium text-gray-500">
-                Cuantía acumulada gestionada
-              </p>
-              <p className="mt-1 text-3xl font-extrabold text-cyan-800">
-                {stats.totalAmountFormatted}{' '}
-                <span className="text-base font-bold text-cyan-700">COP</span>
-              </p>
-              {stats.totalAmountUSD > 0 && (
-                <p className="mt-1 text-sm font-bold text-cyan-700">
-                  + {stats.totalAmountUSDFormatted}
-                </p>
-              )}
-            </div>
           </div>
         </div>
       </section>
