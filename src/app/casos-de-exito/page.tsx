@@ -20,9 +20,9 @@ export default function CasosDeExitoPage() {
   );
 
   return (
-    <main className="bg-white">
+    <div className="bg-white">
       {/* Hero Header */}
-      <section className="pt-28 pb-14 bg-gradient-to-b from-cyan-50/70 to-white border-b border-gray-200">
+      <section className="pt-28 pb-14 bg-linear-to-b from-cyan-50/70 to-white border-b border-gray-200">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl">
             <span className="inline-flex items-center gap-2 rounded-full bg-cyan-50 border border-cyan-100 px-4 py-1.5 text-sm font-semibold text-cyan-800 mb-5">
@@ -130,6 +130,6 @@ export default function CasosDeExitoPage() {
           </div>
         </div>
       </section>
-    </main>
+    </div>
   );
 }

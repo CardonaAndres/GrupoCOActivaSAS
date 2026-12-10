@@ -1,3 +1,5 @@
+'use client';
+
 import Image from 'next/image';
 import { Download, ExternalLink, Eye, FileText, ShieldCheck } from 'lucide-react';
 import type { SuccessCase } from '@/interfaces/success-case.interfaces';
@@ -60,7 +62,7 @@ export const SuccessCaseCard = ({ item, onOpenModal }: SuccessCaseCardProps) => 
           </div>
         )}
 
-        <p className="text-xs font-semibold uppercase tracking-wider text-gray-400">
+        <p className="text-xs font-semibold uppercase tracking-wider text-gray-500">
           Cliente acreedor
         </p>
         <h3 className="text-xl font-bold text-gray-900 mt-1 leading-snug">{item.clientName}</h3>

@@ -1,9 +1,12 @@
 'use client';
 
-import { useEffect, useId, useState } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
 import Image from 'next/image';
 import { Download, ExternalLink, FileText, ShieldCheck, X, ZoomIn, ZoomOut } from 'lucide-react';
 import type { SuccessCase } from '@/interfaces/success-case.interfaces';
+
+const FOCUSABLE_SELECTOR =
+  'a[href], button:not([disabled]), textarea:not([disabled]), input:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
 interface SuccessCaseModalProps {
   item: SuccessCase | null;
@@ -18,14 +21,50 @@ interface SuccessCaseModalDialogProps {
 const SuccessCaseModalDialog = ({ item, onClose }: SuccessCaseModalDialogProps) => {
   const [isZoomed, setIsZoomed] = useState(false);
   const titleId = useId();
+  const dialogRef = useRef<HTMLDivElement>(null);
+  const closeButtonRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
+    const previousActiveElement =
+      document.activeElement instanceof HTMLElement ? document.activeElement : null;
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
+
+    if (closeButtonRef.current) {
+      closeButtonRef.current.focus();
+    } else {
+      dialogRef.current?.focus();
+    }
 
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
         onClose();
+        return;
+      }
+
+      if (event.key === 'Tab') {
+        const dialog = dialogRef.current;
+        if (!dialog) return;
+
+        const focusable = Array.from(dialog.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR));
+        if (focusable.length === 0) {
+          event.preventDefault();
+          dialog.focus();
+          return;
+        }
+
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+
+        if (event.shiftKey) {
+          if (document.activeElement === first || !dialog.contains(document.activeElement)) {
+            event.preventDefault();
+            last.focus();
+          }
+        } else if (document.activeElement === last || !dialog.contains(document.activeElement)) {
+          event.preventDefault();
+          first.focus();
+        }
       }
     };
 
@@ -33,20 +72,26 @@ const SuccessCaseModalDialog = ({ item, onClose }: SuccessCaseModalDialogProps) 
     return () => {
       document.body.style.overflow = previousOverflow;
       window.removeEventListener('keydown', handleKeyDown);
+      previousActiveElement?.focus();
     };
   }, [onClose]);
 
   return (
     <div
-      className="fixed inset-0 z-50 bg-black/75 backdrop-blur-xs flex items-center justify-center p-4 sm:p-6"
-      onClick={onClose}
+      className="fixed inset-0 z-[60] bg-black/75 backdrop-blur-xs flex items-center justify-center p-4 sm:p-6"
+      onClick={(event) => {
+        if (event.target === event.currentTarget) {
+          onClose();
+        }
+      }}
     >
       <div
+        ref={dialogRef}
         role="dialog"
         aria-modal="true"
         aria-labelledby={titleId}
-        onClick={(event) => event.stopPropagation()}
-        className="bg-white rounded-2xl shadow-2xl w-full max-w-5xl max-h-[90vh] flex flex-col overflow-hidden"
+        tabIndex={-1}
+        className="bg-white rounded-2xl shadow-2xl w-full max-w-5xl max-h-[90vh] flex flex-col overflow-hidden focus:outline-none"
       >
         <div className="border-b border-gray-200 px-5 py-4 sm:px-6 flex flex-wrap items-center justify-between gap-4 bg-white">
           <div className="min-w-0">
@@ -73,18 +118,19 @@ const SuccessCaseModalDialog = ({ item, onClose }: SuccessCaseModalDialogProps) 
                 {isZoomed ? (
                   <>
                     <ZoomOut className="w-4 h-4 shrink-0" aria-hidden="true" />
-                    <span className="hidden sm:inline">Ajustar</span>
+                    <span className="sr-only sm:not-sr-only">Ajustar</span>
                   </>
                 ) : (
                   <>
                     <ZoomIn className="w-4 h-4 shrink-0" aria-hidden="true" />
-                    <span className="hidden sm:inline">Ampliar 150%</span>
+                    <span className="sr-only sm:not-sr-only">Ampliar 150%</span>
                   </>
                 )}
               </button>
             )}
 
             <button
+              ref={closeButtonRef}
               type="button"
               onClick={onClose}
               aria-label="Cerrar visor"

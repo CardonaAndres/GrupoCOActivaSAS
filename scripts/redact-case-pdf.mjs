@@ -58,15 +58,30 @@ export async function redactImageAndBuildPdf({
   inputPath,
   outputWebpPath,
   outputPdfPath,
-  regions = [],
+  regions,
   blurSigma = 24,
 }) {
   if (!inputPath || !outputWebpPath || !outputPdfPath) {
     throw new Error('inputPath, outputWebpPath, and outputPdfPath are required');
   }
 
+  if (inputPath.toLowerCase().endsWith('.pdf')) {
+    throw new Error(
+      'PDF inputs are not supported directly; convert PDF pages to PNG first (e.g. `pdftoppm -png input.pdf page`) before running this script',
+    );
+  }
+
+  if (!Array.isArray(regions) || regions.length === 0) {
+    throw new Error('At least one redaction region is required (regions must be a non-empty array)');
+  }
+
+  if (typeof blurSigma !== 'number' || !Number.isFinite(blurSigma) || blurSigma < 8) {
+    throw new Error('blurSigma must be a finite number >= 8 to ensure irreversible redaction');
+  }
+
   const { data: baseBuffer, info } = await sharp(inputPath)
     .rotate()
+    .flatten({ background: '#ffffff' })
     .png()
     .toBuffer({ resolveWithObject: true });
 
@@ -91,10 +106,7 @@ export async function redactImageAndBuildPdf({
     }),
   );
 
-  const redactedBuffer =
-    patches.length > 0
-      ? await sharp(baseBuffer).composite(patches).png().toBuffer()
-      : baseBuffer;
+  const redactedBuffer = await sharp(baseBuffer).composite(patches).png().toBuffer();
 
   await fs.mkdir(path.dirname(outputWebpPath), { recursive: true });
   await fs.mkdir(path.dirname(outputPdfPath), { recursive: true });
@@ -106,13 +118,7 @@ export async function redactImageAndBuildPdf({
     .jpeg({ quality: 92 })
     .toBuffer();
 
-  const pdfDoc = await PDFDocument.create();
-  pdfDoc.setTitle('');
-  pdfDoc.setAuthor('');
-  pdfDoc.setSubject('');
-  pdfDoc.setCreator('');
-  pdfDoc.setProducer('');
-  pdfDoc.setKeywords([]);
+  const pdfDoc = await PDFDocument.create({ updateMetadata: false });
 
   const embeddedImage = await pdfDoc.embedJpg(jpegBuffer);
   const page = pdfDoc.addPage([imgWidth, imgHeight]);

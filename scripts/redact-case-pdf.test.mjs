@@ -102,7 +102,128 @@ test('redactImageAndBuildPdf destructively blurs regions into WebP and builds te
       false,
       'PDF must not contain default pdf-lib creator/producer metadata',
     );
+    assert.equal(
+      pdfText.includes('/CreationDate'),
+      false,
+      'PDF must not emit /CreationDate metadata',
+    );
+    assert.equal(
+      pdfText.includes('/ModDate'),
+      false,
+      'PDF must not emit /ModDate metadata',
+    );
   } finally {
     await fs.rm(tmpDir, { recursive: true, force: true });
+  }
+});
+
+test('redactImageAndBuildPdf flattens transparent RGBA PNGs before blurring so dark strokes cannot bleed through', async () => {
+  const tmpDir = await fs.mkdtemp(path.join(os.tmpdir(), 'redact-case-alpha-'));
+  try {
+    const width = 200;
+    const height = 200;
+    // Start fully transparent (RGBA = 0,0,0,0)
+    const raw = Buffer.alloc(width * height * 4, 0);
+
+    // Draw opaque black 4px vertical stroke inside the redacted region (x=98..101, y=20..80)
+    for (let y = 20; y < 80; y += 1) {
+      for (let x = 98; x < 102; x += 1) {
+        const idx = (y * width + x) * 4;
+        raw[idx] = 0;
+        raw[idx + 1] = 0;
+        raw[idx + 2] = 0;
+        raw[idx + 3] = 255;
+      }
+    }
+
+    const inputPath = path.join(tmpDir, 'transparent-strokes.png');
+    const outputWebpPath = path.join(tmpDir, 'out', 'redacted.webp');
+    const outputPdfPath = path.join(tmpDir, 'out', 'redacted.pdf');
+
+    await sharp(raw, { raw: { width, height, channels: 4 } })
+      .png()
+      .toFile(inputPath);
+
+    await redactImageAndBuildPdf({
+      inputPath,
+      outputWebpPath,
+      outputPdfPath,
+      regions: [{ x: 0.25, y: 0.05, width: 0.5, height: 0.45 }],
+      blurSigma: 12,
+    });
+
+    const webpBuffer = await fs.readFile(outputWebpPath);
+    const { data: pixels, info } = await sharp(webpBuffer)
+      .ensureAlpha()
+      .raw()
+      .toBuffer({ resolveWithObject: true });
+
+    // Every pixel along the original dark stroke must be flattened to white and heavily blurred
+    // (no dark opaque ghost pixels remaining)
+    for (let y = 30; y < 70; y += 1) {
+      for (let x = 98; x < 102; x += 1) {
+        const idx = (y * info.width + x) * info.channels;
+        const r = pixels[idx];
+        const g = pixels[idx + 1];
+        const b = pixels[idx + 2];
+        assert.ok(
+          r > 150 && g > 150 && b > 150,
+          `Expected blurred light pixel at (${x},${y}), got rgb(${r},${g},${b})`,
+        );
+      }
+    }
+  } finally {
+    await fs.rm(tmpDir, { recursive: true, force: true });
+  }
+});
+
+test('redactImageAndBuildPdf rejects empty regions, invalid/low blurSigma, and .pdf input paths', async () => {
+  await assert.rejects(
+    () =>
+      redactImageAndBuildPdf({
+        inputPath: 'input.png',
+        outputWebpPath: 'out.webp',
+        outputPdfPath: 'out.pdf',
+        regions: [],
+      }),
+    /region/i,
+  );
+
+  await assert.rejects(
+    () =>
+      redactImageAndBuildPdf({
+        inputPath: 'input.png',
+        outputWebpPath: 'out.webp',
+        outputPdfPath: 'out.pdf',
+      }),
+    /region/i,
+  );
+
+  for (const invalidSigma of [0, 4, 7.9, Number.NaN, Number.POSITIVE_INFINITY, '12']) {
+    await assert.rejects(
+      () =>
+        redactImageAndBuildPdf({
+          inputPath: 'input.png',
+          outputWebpPath: 'out.webp',
+          outputPdfPath: 'out.pdf',
+          regions: [{ x: 0, y: 0, width: 0.5, height: 0.5 }],
+          blurSigma: invalidSigma,
+        }),
+      /blurSigma/i,
+    );
+  }
+
+  for (const pdfInput of ['document.pdf', 'CASE-FILE.PDF']) {
+    await assert.rejects(
+      () =>
+        redactImageAndBuildPdf({
+          inputPath: pdfInput,
+          outputWebpPath: 'out.webp',
+          outputPdfPath: 'out.pdf',
+          regions: [{ x: 0, y: 0, width: 0.5, height: 0.5 }],
+          blurSigma: 12,
+        }),
+      /pdftoppm|png/i,
+    );
   }
 });
