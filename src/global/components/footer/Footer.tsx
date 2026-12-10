@@ -5,6 +5,7 @@ import { NAP, SITE_NAME } from '@/global/seo/site.config';
 
 const quickLinks = [
   { href: '/', label: 'Inicio' },
+  { href: '/casos-de-exito', label: 'Casos de éxito' },
   { href: '/quienes-somos-grupo-coactiva', label: 'Nosotros' },
   { href: '/comunicate-con-grupo-coactiva', label: 'Contacto' },
   { href: '/blog-grupo-coactiva', label: 'Blog' },

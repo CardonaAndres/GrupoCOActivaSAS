@@ -8,6 +8,7 @@ import { useState, useEffect } from 'react';
 const navLinks = [
   { href: '/', label: 'Inicio' },
   { href: '/nuestros-servicios/cobro-de-cartera', label: 'Cobro de cartera' },
+  { href: '/casos-de-exito', label: 'Casos de éxito' },
   { href: '/quienes-somos-grupo-coactiva', label: 'Nosotros' },
   { href: '/comunicate-con-grupo-coactiva', label: 'Contacto' },
   { href: '/blog-grupo-coactiva', label: 'Blog' },

@@ -17,6 +17,7 @@ import { SITE_URL } from '@/global/seo/site.config';
  */
 const STATIC_LASTMOD: Record<string, string> = {
   '/': '2026-08-22',
+  '/casos-de-exito': '2026-12-10',
   '/nuestros-servicios/cobro-de-cartera': '2026-08-22',
   '/quienes-somos-grupo-coactiva': '2026-08-22',
   '/comunicate-con-grupo-coactiva': '2026-08-22',
@@ -50,6 +51,7 @@ const entry = (
 export default function sitemap(): MetadataRoute.Sitemap {
   const staticRoutes: MetadataRoute.Sitemap = [
     entry('/', 'weekly', 1),
+    entry('/casos-de-exito', 'weekly', 0.85),
     entry('/nuestros-servicios/cobro-de-cartera', 'monthly', 0.9),
     entry('/quienes-somos-grupo-coactiva', 'monthly', 0.7),
     entry('/comunicate-con-grupo-coactiva', 'monthly', 0.7),

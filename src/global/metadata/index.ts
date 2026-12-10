@@ -2,6 +2,7 @@
 export { ContactMetadata } from "./common/contact-metadata";
 export { AboutUsMetadata } from "./common/about-us-metadata";
 export { PrivacyMetadata } from "./common/privacy-metadata";
+export { SuccessCasesMetadata } from "./common/success-cases-metadata";
 export {
   RootLayoutMetada,
   RootLayoutViewport,
