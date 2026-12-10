@@ -23,6 +23,7 @@
 # misc
 .DS_Store
 *.pem
+/private/
 
 # debug
 npm-debug.log*
@@ -42,3 +43,5 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+docs/superpowers
+.superpowers
