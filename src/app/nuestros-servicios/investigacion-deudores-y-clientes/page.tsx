@@ -69,7 +69,7 @@ const scopeItems = [
   { icon: Briefcase, title: 'Información empresarial' },
   { icon: Network, title: 'Vinculaciones comerciales' },
   { icon: FileCheck2, title: 'Garantías mobiliarias' },
-  { icon: ShieldCheck, title: 'Información patrimonial legal' },
+  { icon: ShieldCheck, title: 'Información patrimonial' },
 ];
 
 const useCases = [
@@ -110,26 +110,9 @@ export default function InvestigacionDeudoresPage() {
       <section className="bg-[#0C3956] text-white py-8 sm:py-10">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-6xl mx-auto">
-            <nav aria-label="Ruta de navegación" className="mb-4">
-              <ol className="flex flex-wrap items-center gap-2 text-xs sm:text-sm text-cyan-200/80">
-                <li>
-                  <Link href="/" className="hover:text-white hover:underline">
-                    Inicio
-                  </Link>
-                </li>
-                <li aria-hidden="true">/</li>
-                <li aria-current="page" className="text-white font-medium">
-                  Investigación de Deudores y Clientes
-                </li>
-              </ol>
-            </nav>
-
             <div className="grid lg:grid-cols-12 gap-8 items-center">
               {/* Columna izquierda: título, propuesta y CTAs */}
-              <div className="lg:col-span-7">
-                <p className="inline-block bg-white/10 border border-white/20 text-cyan-100 text-xs font-semibold uppercase tracking-widest px-3 py-1 rounded-full mb-3">
-                  Investigación Deudores y Clientes
-                </p>
+              <div className="lg:col-span-6">
                 <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold leading-tight mb-3">
                   Investigaciones Patrimoniales, Financieras y Comerciales
                 </h1>
@@ -139,11 +122,14 @@ export default function InvestigacionDeudoresPage() {
                 <p className="text-sm sm:text-base font-semibold text-white mb-5">
                   Investigue antes de otorgar crédito. Investigue antes de cobrar.
                 </p>
-                <div className="flex flex-wrap gap-3">
-                  <CtaButton label="Solicitar Consulta Gratuita" />
+                <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+                  <CtaButton
+                    label="Consulta Gratuita"
+                    className="w-full sm:w-auto"
+                  />
                   <Link
                     href="/comunicate-con-grupo-coactiva"
-                    className="inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-white/20 text-white px-6 py-3 rounded-lg font-semibold text-sm sm:text-base transition-all border border-white/25"
+                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-white/20 text-white px-5 py-3 rounded-lg font-semibold text-sm xl:text-base whitespace-nowrap transition-all border border-white/25"
                   >
                     Formulario de Contacto
                   </Link>
@@ -151,7 +137,7 @@ export default function InvestigacionDeudoresPage() {
               </div>
 
               {/* Columna derecha: resumen visual de qué identificamos */}
-              <div className="lg:col-span-5">
+              <div className="lg:col-span-6">
                 <div className="bg-white/10 backdrop-blur-sm border border-white/15 rounded-2xl p-5">
                   <p className="text-xs font-bold uppercase tracking-widest text-cyan-200 mb-3">
                     ¿Qué identificamos?
@@ -162,10 +148,10 @@ export default function InvestigacionDeudoresPage() {
                       return (
                         <div
                           key={index}
-                          className="flex items-center gap-2.5 bg-white/10 rounded-xl px-3 py-2.5"
+                          className="flex items-center gap-2 bg-white/10 rounded-xl px-3 py-2.5"
                         >
                           <Icon className="w-4 h-4 text-cyan-200 shrink-0" />
-                          <span className="text-xs sm:text-sm font-medium text-white leading-snug">
+                          <span className="text-xs xl:text-[13px] font-medium text-white whitespace-nowrap">
                             {item.title}
                           </span>
                         </div>
