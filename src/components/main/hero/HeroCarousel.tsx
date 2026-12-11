@@ -5,7 +5,7 @@ import Image from 'next/image';
 import { HeroContactForm } from './HeroContactForm';
 import { HeroSlide } from '@/interfaces/hero.interfaces';
 import { useEffect, useRef, useState, useCallback } from 'react';
-import { ChevronLeft, ChevronRight, CalendarCheck } from 'lucide-react';
+import { ChevronLeft, ChevronRight, CalendarCheck, Building2 } from 'lucide-react';
 
 
 interface HeroCarouselProps {
@@ -95,6 +95,12 @@ export const HeroCarousel = ({ slides, interval = 6000 }: HeroCarouselProps) => 
                 : 'translate-x-0 opacity-100'
             }`}
           >
+            {/* Badge destacado: SOLO EMPRESAS */}
+            <div className="inline-flex items-center gap-2 self-start bg-amber-400 text-[#0C3956] px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-extrabold uppercase tracking-wider shadow-lg shadow-amber-400/20 mb-5">
+              <Building2 className="w-4 h-4 shrink-0" />
+              <span>Solo Empresas · Cobranza Exclusiva B2B</span>
+            </div>
+
             {/* Eyebrow */}
             <p className="text-white/60 text-sm sm:text-base font-semibold uppercase tracking-[0.2em] mb-4">
               {slide.eyebrow}
