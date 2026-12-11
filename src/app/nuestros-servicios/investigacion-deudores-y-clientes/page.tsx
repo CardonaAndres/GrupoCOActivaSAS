@@ -100,14 +100,14 @@ const benefits = [
 
 export default function InvestigacionDeudoresPage() {
   return (
-    <div className="min-h-screen bg-white pt-20">
+    <div className="min-h-screen bg-white pt-24">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceJsonLd) }}
       />
 
       {/* Hero compacto en 2 columnas */}
-      <section className="bg-[#0C3956] text-white py-8 sm:py-10">
+      <section className="bg-[#0C3956] text-white py-12 sm:py-16">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-6xl mx-auto">
             <div className="grid lg:grid-cols-12 gap-8 items-center">

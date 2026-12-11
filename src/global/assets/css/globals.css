@@ -13,3 +13,19 @@
 .carousel-track {
   animation: carousel-scroll 35s linear infinite;
 }
+
+.topbar-marquee {
+  display: flex;
+  width: max-content;
+  animation: carousel-scroll 45s linear infinite;
+}
+
+.topbar-marquee:hover {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .topbar-marquee {
+    animation: none;
+  }
+}

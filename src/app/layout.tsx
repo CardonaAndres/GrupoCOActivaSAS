@@ -37,7 +37,7 @@ gtag('js', new Date());`,
       <body>
         <main className="min-h-screen">
           <Navbar />
-          {children}
+          <div className="pt-8">{children}</div>
           <FloatingContactButtons />
           <Footer />
         </main>
