@@ -18,7 +18,7 @@ import { investigacionDeudoresFAQs } from '@/data';
 import { InvestigacionDeudoresMetadata } from '@/global/metadata';
 import { SITE_URL, absoluteUrl } from '@/global/seo/site.config';
 import { FAQSchema } from '@/components/common/faq/FAQSchema';
-import { FAQSection } from '@/components/common/faq/FAQSection';
+import { FAQAccordion } from '@/components/common/faq/FAQAccordion';
 import { CompaniesCarouselSection } from '@/global/components';
 
 export const metadata = InvestigacionDeudoresMetadata;
@@ -271,7 +271,7 @@ export default function InvestigacionDeudoresPage() {
 
       {/* FAQ */}
       <FAQSchema faqs={investigacionDeudoresFAQs} />
-      <FAQSection
+      <FAQAccordion
         title="Preguntas Frecuentes sobre Investigación de Deudores y Clientes"
         subtitle="Resolvemos las dudas más comunes sobre nuestras investigaciones patrimoniales, financieras y comerciales"
         faqs={investigacionDeudoresFAQs}
