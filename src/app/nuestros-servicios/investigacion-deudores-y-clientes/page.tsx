@@ -16,7 +16,7 @@ import {
 import { CtaButton } from './CtaButton';
 import { investigacionDeudoresFAQs } from '@/data';
 import { InvestigacionDeudoresMetadata } from '@/global/metadata';
-import { SITE_NAME, SITE_URL, absoluteUrl } from '@/global/seo/site.config';
+import { SITE_URL, absoluteUrl } from '@/global/seo/site.config';
 import { FAQSchema } from '@/components/common/faq/FAQSchema';
 import { FAQSection } from '@/components/common/faq/FAQSection';
 import { CompaniesCarouselSection } from '@/global/components';
@@ -78,14 +78,14 @@ const useCases = [
     eyebrow: 'Prevención comercial',
     title: 'Investigue antes de otorgar crédito',
     description:
-      'Nuestro servicio permite conocer la realidad patrimonial y comercial de clientes y deudores, evaluar riesgos, identificar posibles activos y obtener información estratégica para respaldar decisiones empresariales y fortalecer las estrategias de recuperación de cartera.',
+      'Evalúe la realidad patrimonial y comercial de sus clientes para medir riesgos y respaldar sus decisiones de negocio.',
   },
   {
     icon: Gavel,
-    eyebrow: 'Cobranza jurídica y medidas cautelares',
+    eyebrow: 'Cobranza jurídica',
     title: 'Investigue antes de cobrar',
     description:
-      'Este servicio es fundamental para la cobranza por la vía jurídica, ya que permite identificar posibles bienes y activos del deudor que pueden orientar la estrategia procesal y facilitar la solicitud de medidas cautelares, conforme a los requisitos legales.',
+      'Identifique posibles bienes y activos del deudor para orientar la estrategia procesal y solicitar medidas cautelares conforme a la ley.',
   },
 ];
 
@@ -107,11 +107,11 @@ export default function InvestigacionDeudoresPage() {
       />
 
       {/* Hero compacto en 2 columnas */}
-      <section className="bg-linear-to-br from-cyan-900 via-cyan-800 to-cyan-900 text-white py-8 sm:py-10">
+      <section className="bg-[#0C3956] text-white py-8 sm:py-10">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-6xl mx-auto">
             <nav aria-label="Ruta de navegación" className="mb-4">
-              <ol className="flex flex-wrap items-center gap-2 text-xs sm:text-sm text-cyan-200">
+              <ol className="flex flex-wrap items-center gap-2 text-xs sm:text-sm text-cyan-200/80">
                 <li>
                   <Link href="/" className="hover:text-white hover:underline">
                     Inicio
@@ -131,10 +131,10 @@ export default function InvestigacionDeudoresPage() {
                   Investigación Deudores y Clientes
                 </p>
                 <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold leading-tight mb-3">
-                  Investigaciones Patrimoniales, Financieras y Comerciales para Deudores y Clientes
+                  Investigaciones Patrimoniales, Financieras y Comerciales
                 </h1>
-                <p className="text-sm sm:text-base text-cyan-100 leading-relaxed mb-4">
-                  En {SITE_NAME} realizamos investigaciones especializadas de personas naturales y jurídicas para identificar bienes inmuebles, vehículos, información empresarial, vinculaciones comerciales, garantías mobiliarias y demás información patrimonial legalmente accesible.
+                <p className="text-sm sm:text-base text-slate-200 leading-relaxed mb-4 max-w-xl">
+                  Conozca la realidad patrimonial de personas naturales y jurídicas para evaluar riesgos, identificar activos y respaldar procesos jurídicos con medidas cautelares.
                 </p>
                 <p className="text-sm sm:text-base font-semibold text-white mb-5">
                   Investigue antes de otorgar crédito. Investigue antes de cobrar.
@@ -143,7 +143,7 @@ export default function InvestigacionDeudoresPage() {
                   <CtaButton label="Solicitar Consulta Gratuita" />
                   <Link
                     href="/comunicate-con-grupo-coactiva"
-                    className="inline-flex items-center justify-center gap-2 bg-cyan-700 hover:bg-cyan-600 text-white px-6 py-3 rounded-lg font-semibold text-sm sm:text-base transition-all shadow-lg border border-cyan-500/40"
+                    className="inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-white/20 text-white px-6 py-3 rounded-lg font-semibold text-sm sm:text-base transition-all border border-white/25"
                   >
                     Formulario de Contacto
                   </Link>
@@ -226,7 +226,7 @@ export default function InvestigacionDeudoresPage() {
       <section className="py-10">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-6xl mx-auto grid lg:grid-cols-12 gap-6 items-stretch">
-            <div className="lg:col-span-7 bg-linear-to-br from-cyan-900 via-cyan-800 to-cyan-900 text-white rounded-2xl p-6 sm:p-8 flex flex-col justify-center">
+            <div className="lg:col-span-7 bg-[#0C3956] text-white rounded-2xl p-6 sm:p-8 flex flex-col justify-center">
               <h2 className="text-xl sm:text-2xl font-bold mb-5">
                 Ventajas de Investigar con Grupo Coactiva S.A.S.
               </h2>
