@@ -78,10 +78,12 @@ export const HeroContactForm = () => {
       });
 
       setTimeout(() => setStatus('idle'), 6000);
-    } catch (error: any) {
+    } catch (error: unknown) {
       setStatus('error');
       setErrorMessage(
-        error.message || 'Hubo un error. Por favor intenta nuevamente.'
+        error instanceof Error
+          ? error.message
+          : 'Hubo un error. Por favor intenta nuevamente.'
       );
     } finally {
       setLoading(false);
@@ -103,13 +105,13 @@ export const HeroContactForm = () => {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="flex flex-col gap-3 w-full">
+    <form onSubmit={handleSubmit} className="flex flex-col gap-2.5 w-full">
       {/* Header del formulario */}
-      <div className="mb-1">
-        <p className="text-xs font-bold uppercase tracking-[0.2em] text-cyan-50 mb-1">
+      <div>
+        <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-cyan-50 mb-0.5">
           Consulta gratuita
         </p>
-        <h2 className="text-white font-bold text-xl leading-tight">
+        <h2 className="text-white font-bold text-lg leading-tight">
           Cuéntenos su caso
         </h2>
       </div>
@@ -192,16 +194,16 @@ export const HeroContactForm = () => {
           onChange={handleChange}
           required
           disabled={loading}
-          rows={3}
+          rows={2}
           placeholder="Describe brevemente la situación de tu cartera vencida..."
-          className="w-full bg-white/10 border border-white/20 rounded-lg px-3 py-2.5 text-white text-sm placeholder:text-white/30 focus:outline-none focus:border-cyan-400 focus:bg-white/15 transition resize-none disabled:opacity-50"
+          className="w-full bg-white/10 border border-white/20 rounded-lg px-3 py-2 text-white text-sm placeholder:text-white/30 focus:outline-none focus:border-cyan-400 focus:bg-white/15 transition resize-none disabled:opacity-50"
         />
       </div>
 
       <button
         type="submit"
         disabled={loading}
-        className="w-full flex items-center justify-center gap-2 bg-cyan-800 hover:bg-cyan-700 disabled:bg-cyan-950 disabled:cursor-not-allowed text-white font-bold py-3 rounded-lg transition-all duration-200 shadow-lg hover:shadow-cyan-500/30 text-sm uppercase tracking-widest mt-1"
+        className="w-full flex items-center justify-center gap-2 bg-cyan-800 hover:bg-cyan-700 disabled:bg-cyan-950 disabled:cursor-not-allowed text-white font-bold py-2.5 rounded-lg transition-all duration-200 shadow-lg hover:shadow-cyan-500/30 text-sm uppercase tracking-widest mt-0.5"
       >
         {loading ? (
           <>
@@ -257,7 +259,7 @@ const Field = ({
       placeholder={placeholder}
       required={required}
       disabled={disabled}
-      className="w-full bg-white/10 border border-white/20 rounded-lg px-3 py-2.5 text-white text-sm placeholder:text-white/30 focus:outline-none focus:border-cyan-400 focus:bg-white/15 transition disabled:opacity-50"
+      className="w-full bg-white/10 border border-white/20 rounded-lg px-3 py-2 text-white text-sm placeholder:text-white/30 focus:outline-none focus:border-cyan-400 focus:bg-white/15 transition disabled:opacity-50"
     />
   </div>
 );

@@ -48,7 +48,7 @@ export const HeroCarousel = ({ slides, interval = 6000 }: HeroCarouselProps) => 
   const slide = slides[current];
 
   return (
-    <div className="relative w-full min-h-160 lg:h-175 overflow-hidden bg-cyan-950">
+    <div className="relative w-full min-h-[calc(100svh-6.5rem)] lg:h-[calc(100svh-6.5rem)] lg:min-h-[540px] lg:max-h-[650px] overflow-hidden bg-cyan-950">
 
       {/* ── Background image ── */}
       <div
@@ -83,7 +83,7 @@ export const HeroCarousel = ({ slides, interval = 6000 }: HeroCarouselProps) => 
 
       {/* ── Main layout: contenido + formulario ── */}
       <div className="relative z-10 h-full container mx-auto px-6 sm:px-8 lg:px-12 flex items-center">
-        <div className="w-full grid grid-cols-1 lg:grid-cols-2 gap-8 xl:gap-16 py-12 lg:py-0">
+        <div className="w-full grid grid-cols-1 lg:grid-cols-2 gap-6 xl:gap-14 py-8 lg:py-0">
 
           {/* ── Columna izquierda: copy del slide ── */}
           <div
@@ -96,13 +96,13 @@ export const HeroCarousel = ({ slides, interval = 6000 }: HeroCarouselProps) => 
             }`}
           >
             {/* Badge destacado: SOLO EMPRESAS */}
-            <div className="inline-flex items-center gap-2 self-start bg-amber-400 text-[#0C3956] px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-extrabold uppercase tracking-wider shadow-lg shadow-amber-400/20 mb-5">
+            <div className="inline-flex items-center gap-2 self-start bg-amber-400 text-[#0C3956] px-3.5 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider shadow-lg shadow-amber-400/20 mb-3.5">
               <Building2 className="w-4 h-4 shrink-0" />
               <span>Solo Empresas · Cobranza Exclusiva B2B</span>
             </div>
 
             {/* Eyebrow */}
-            <p className="text-white/60 text-sm sm:text-base font-semibold uppercase tracking-[0.2em] mb-4">
+            <p className="text-white/60 text-xs sm:text-sm font-semibold uppercase tracking-[0.2em] mb-2.5">
               {slide.eyebrow}
             </p>
 
@@ -111,18 +111,18 @@ export const HeroCarousel = ({ slides, interval = 6000 }: HeroCarouselProps) => 
               salto de línea partía la frase en dos <h1>. Ahora es un único
               encabezado con dos líneas, sin cambio visual.
             */}
-            <h1 className="text-4xl sm:text-5xl lg:text-5xl xl:text-6xl font-extrabold text-white leading-tight mb-6">
-              <span className="block mb-2">{slide.title}</span>
+            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white leading-tight mb-4">
+              <span className="block mb-1">{slide.title}</span>
               {slide.titleHighlight && (
                 <span className="block">{slide.titleHighlight}</span>
               )}
             </h1>
 
             {/* Accent bar */}
-            <div className="w-16 h-1 bg-cyan-800 rounded mb-6" />
+            <div className="w-16 h-1 bg-cyan-800 rounded mb-4" />
 
             {/* Description */}
-            <p className="text-white/75 text-base sm:text-lg leading-relaxed mb-10 max-w-md">
+            <p className="text-white/75 text-sm sm:text-base leading-relaxed mb-6 max-w-md">
               {slide.description}
             </p>
 
@@ -130,7 +130,7 @@ export const HeroCarousel = ({ slides, interval = 6000 }: HeroCarouselProps) => 
             <div className="flex flex-wrap gap-4">
               <Link
                 href={slide.ctaHref}
-                className="inline-flex items-center gap-3 bg-cyan-800 hover:bg-cyan-700 text-white font-bold px-8 py-4 rounded-full transition-all duration-200 shadow-xl hover:shadow-cyan-800/40 hover:-translate-y-0.5 text-sm sm:text-base uppercase tracking-widest"
+                className="inline-flex items-center gap-3 bg-cyan-800 hover:bg-cyan-700 text-white font-bold px-7 py-3.5 rounded-full transition-all duration-200 shadow-xl hover:shadow-cyan-800/40 hover:-translate-y-0.5 text-sm uppercase tracking-widest"
               >
                 <CalendarCheck className="w-5 h-5" />
                 {slide.ctaLabel}
@@ -140,7 +140,7 @@ export const HeroCarousel = ({ slides, interval = 6000 }: HeroCarouselProps) => 
 
           {/* ── Columna derecha: formulario ── */}
           <div className="flex items-center justify-center lg:justify-end">
-            <div className="w-full max-w-md bg-white/5 backdrop-blur-md border border-white/10 rounded-2xl p-6 shadow-2xl shadow-black/30">
+            <div className="w-full max-w-md bg-white/5 backdrop-blur-md border border-white/10 rounded-2xl p-5 shadow-2xl shadow-black/30">
               <HeroContactForm />
             </div>
           </div>
@@ -149,7 +149,7 @@ export const HeroCarousel = ({ slides, interval = 6000 }: HeroCarouselProps) => 
       </div>
 
       {/* ── Navigation arrows ── */}
-      <div className="hidden md:absolute bottom-6 left-6 sm:left-10 z-20 md:flex items-center gap-3">
+      <div className="hidden md:absolute bottom-4 left-6 sm:left-10 z-20 md:flex items-center gap-3">
         <span className="text-white/40 text-xs font-mono tabular-nums mr-2 hidden sm:inline">
           {String(current + 1).padStart(2, '0')} / {String(slides.length).padStart(2, '0')}
         </span>

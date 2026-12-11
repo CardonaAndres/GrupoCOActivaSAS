@@ -9,7 +9,7 @@ import {
 
 export default function Home() {
   return (
-    <main className="pt-9">
+    <main>
       <Hero />
       <CompaniesCarouselSection/> 
       <ServicesSection />
