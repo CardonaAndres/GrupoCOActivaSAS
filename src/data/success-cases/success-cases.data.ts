@@ -90,6 +90,34 @@ export const successCases: SuccessCase[] = [
     previewImage: '/imgs/casos-de-exito/bs-logistics-123m.webp',
     pdfUrl: '/docs/casos-de-exito/bs-logistics-123m.pdf',
   },
+  {
+    slug: 'box-laboratorio-89m',
+    clientName: 'BOX LABORATORIO DE MODA S.A.S.',
+    amount: 89068327,
+    currency: 'COP',
+    amountFormatted: formatCOP(89068327),
+    dateLabel: 'Agosto 2026',
+    managementType: 'Gestión de cartera empresarial',
+    summary:
+      'Operación de cobro y recuperación de cartera gestionada por Grupo Coactiva S.A.S.',
+    featured: false,
+    previewImage: '/imgs/casos-de-exito/box-laboratorio-89m.webp',
+    pdfUrl: '/docs/casos-de-exito/box-laboratorio-89m.pdf',
+  },
+  {
+    slug: 'spotlight-luces-79m',
+    clientName: 'SPOTLIGHT LUCES Y SONIDOS S.A.S.',
+    amount: 79458065,
+    currency: 'COP',
+    amountFormatted: formatCOP(79458065),
+    dateLabel: 'Mayo 2026',
+    managementType: 'Gestión de cartera empresarial',
+    summary:
+      'Operación de cobro y recuperación de cartera gestionada por Grupo Coactiva S.A.S.',
+    featured: false,
+    previewImage: '/imgs/casos-de-exito/spotlight-luces-79m.webp',
+    pdfUrl: '/docs/casos-de-exito/spotlight-luces-79m.pdf',
+  },
 ];
 
 /** Retorna los casos marcados como destacados, respetando el límite opcional. */
