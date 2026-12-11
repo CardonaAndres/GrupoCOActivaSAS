@@ -12,6 +12,7 @@ export {
 // Export services metadata
 export { InsolvenciaMetadata } from './services/insolvencia-metadata';
 export { CobroCarteraMetadata } from "./services/cobro-cartera-metadata";
+export { InvestigacionDeudoresMetadata } from "./services/investigacion-deudores-metadata";
 export { buildServiceLandingMetadata } from "./services/service-landing-metadata";
 
 // Export local metadata

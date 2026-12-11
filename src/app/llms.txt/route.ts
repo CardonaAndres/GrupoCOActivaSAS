@@ -63,11 +63,12 @@ export async function GET() {
 
 ## Qué hace la empresa
 
-Grupo Coactiva SAS recupera cartera vencida de empresas acreedoras. El servicio se
-presta en dos fases: cobranza prejurídica (contacto con el deudor, negociación y
-acuerdos de pago) y cobro jurídico (proceso ejecutivo ante los juzgados, con
-medidas cautelares cuando proceden). El equipo jurídico es propio, no
-subcontratado.
+Grupo Coactiva SAS recupera cartera vencida de empresas acreedoras y realiza
+investigaciones patrimoniales, financieras y comerciales de deudores y clientes
+(personas naturales y jurídicas). El servicio de cobranza se presta en dos fases:
+cobranza prejurídica (contacto con el deudor, negociación y acuerdos de pago) y
+cobro jurídico (proceso ejecutivo ante los juzgados, con medidas cautelares cuando
+proceden). El equipo jurídico es propio, no subcontratado.
 
 - Obligación mínima gestionada: 10.000.000 COP
 - Modelo de honorarios: entre el 5% y el 20% sobre el monto efectivamente recuperado
@@ -80,11 +81,14 @@ cobro de cartera, cobro de cartera Medellín, cobro de cartera Bogotá, cobranza
 cartera, cobranza de cartera Medellín, cobranza de cartera Bogotá, abogados de
 cobranza, recuperación de deudas, recuperación de cartera, recuperación de cartera
 Medellín, recuperación de cartera Bogotá, recuperación de cartera Colombia, casa de
-cobranza en Colombia, casa de cobranza en Medellín, casa de cobranza en Bogotá.
+cobranza en Colombia, casa de cobranza en Medellín, casa de cobranza en Bogotá,
+investigación de deudores y clientes, investigaciones patrimoniales, investigación de bienes
+para medidas cautelares.
 
 ## Páginas de servicio
 
 - [Cobro y recuperación de cartera empresarial](${SITE_URL}/nuestros-servicios/cobro-de-cartera): servicio principal, gestión prejurídica y jurídica con cobertura nacional.
+- [Investigación de deudores y clientes](${SITE_URL}/nuestros-servicios/investigacion-deudores-y-clientes): investigaciones patrimoniales, financieras y comerciales de personas naturales y jurídicas (inmuebles, vehículos, información empresarial, vinculaciones comerciales y garantías mobiliarias) para evaluar crédito y orientar medidas cautelares en cobro jurídico.
 ${serviceLines}
 
 ## Cobertura local

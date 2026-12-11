@@ -152,6 +152,9 @@ export const schemaOrgJSONLD = {
         "Cobro prejurídico",
         "Proceso ejecutivo",
         "Ley 1116 de insolvencia empresarial",
+        "Investigación de deudores y clientes",
+        "Investigaciones patrimoniales, financieras y comerciales",
+        "Identificación de bienes y medidas cautelares",
       ],
       areaServed: [
         { "@type": "Country", name: "Colombia" },
@@ -215,6 +218,17 @@ export const schemaOrgJSONLD = {
               description:
                 "Recuperación de deudas empresariales B2B con estrategias personalizadas y pago por resultados.",
               serviceType: "Recuperación de cartera",
+              areaServed: { "@type": "Country", name: "Colombia" },
+            },
+          },
+          {
+            "@type": "Offer",
+            itemOffered: {
+              "@type": "Service",
+              name: "Investigación de Deudores y Clientes",
+              description:
+                "Investigaciones patrimoniales, financieras y comerciales de personas naturales y jurídicas para identificar bienes inmuebles, vehículos, vinculaciones comerciales, garantías mobiliarias y respaldar decisiones de crédito o estrategias de cobranza jurídica.",
+              serviceType: "Investigación patrimonial y comercial",
               areaServed: { "@type": "Country", name: "Colombia" },
             },
           },

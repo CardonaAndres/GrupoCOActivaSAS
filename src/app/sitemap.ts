@@ -16,9 +16,10 @@ import { SITE_URL } from '@/global/seo/site.config';
  * Actualice estas fechas SOLO cuando el contenido de la página cambie.
  */
 const STATIC_LASTMOD: Record<string, string> = {
-  '/': '2026-08-22',
+  '/': '2026-12-11',
   '/casos-de-exito': '2026-12-10',
   '/nuestros-servicios/cobro-de-cartera': '2026-08-22',
+  '/nuestros-servicios/investigacion-deudores-y-clientes': '2026-12-11',
   '/quienes-somos-grupo-coactiva': '2026-08-22',
   '/comunicate-con-grupo-coactiva': '2026-08-22',
   '/blog-grupo-coactiva': '2026-08-22',
@@ -53,6 +54,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     entry('/', 'weekly', 1),
     entry('/casos-de-exito', 'weekly', 0.85),
     entry('/nuestros-servicios/cobro-de-cartera', 'monthly', 0.9),
+    entry('/nuestros-servicios/investigacion-deudores-y-clientes', 'monthly', 0.9),
     entry('/quienes-somos-grupo-coactiva', 'monthly', 0.7),
     entry('/comunicate-con-grupo-coactiva', 'monthly', 0.7),
     entry('/blog-grupo-coactiva', 'weekly', 0.8),

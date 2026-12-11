@@ -13,6 +13,10 @@ const quickLinks = [
 
 const serviceLinks = [
   { href: '/nuestros-servicios/cobro-de-cartera', label: 'Cobro de Cartera' },
+  {
+    href: '/nuestros-servicios/investigacion-deudores-y-clientes',
+    label: 'Investigación de Deudores y Clientes',
+  },
   { href: '/cobranza-de-cartera', label: 'Cobranza de Cartera' },
   { href: '/recuperacion-de-cartera', label: 'Recuperación de Cartera y Deudas' },
   { href: '/casa-de-cobranza', label: 'Casa de Cobranza en Colombia' },
